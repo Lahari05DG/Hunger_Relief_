@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard — Hunger Relief</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="icon" href="img/HRLogo.png" type="image/png">
+</head>
+<body data-theme="dark" data-user-name="" data-user-email="" data-user-role="volunteer">
+
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="dashboard">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="img/HRLogo.png" alt="Hunger Relief">
+                <h2>Hunger Relief</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <span class="sidebar-section-title">Menu</span>
+                <a href="#" class="sidebar-link sidebar-active" id="link-overview">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Overview
+                </a>
+                <a href="#" class="sidebar-link" id="link-available">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Available Donations
+                </a>
+                <a href="#" class="sidebar-link" id="link-my-pickups">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    My Pickups
+                </a>
+                <a href="#" class="sidebar-link" id="link-leaderboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 6 9 6 9z"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5C17 4 18 9 18 9z"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    Leaderboard
+                </a>
+                <a href="#" class="sidebar-link" id="link-profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar avatar-sm" id="sidebar-avatar">?</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name" id="sidebar-user-name">Loading...</div>
+                        <div class="sidebar-user-role" id="sidebar-user-role">Volunteer</div>
+                    </div>
+                </div>
+                <button class="sidebar-logout" onclick="handleLogout()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- TAB: Overview -->
+            <div class="tab-content active" id="tab-overview">
+                <div class="page-header">
+                    <h1 class="page-title" id="welcome-title">Welcome back!</h1>
+                    <p class="page-subtitle">Your volunteer dashboard</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header"><div class="stat-card-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div></div>
+                        <div class="stat-number" id="stat-deliveries">0</div>
+                        <div class="stat-label">Deliveries Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header"><div class="stat-card-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div></div>
+                        <div class="stat-number" id="stat-active">0</div>
+                        <div class="stat-label">Active Pickups</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header"><div class="stat-card-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div>
+                        <div class="stat-number" id="stat-rating">—</div>
+                        <div class="stat-label">Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header"><div class="stat-card-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div></div>
+                        <div class="stat-number" id="stat-badges">0</div>
+                        <div class="stat-label">Badges Earned</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-header"><h3>Active Pickups</h3></div>
+                    <div id="active-pickups-list">
+                        <div class="empty-state"><h3>Loading...</h3></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: Available Donations -->
+            <div class="tab-content" id="tab-available">
+                <div class="page-header">
+                    <h1 class="page-title">Available Donations</h1>
+                    <p class="page-subtitle">Accept donations near you to pick up and deliver</p>
+                </div>
+                <div id="available-donations-list">
+                    <div class="empty-state"><h3>Loading available donations...</h3></div>
+                </div>
+            </div>
+
+            <!-- TAB: My Pickups -->
+            <div class="tab-content" id="tab-my-pickups">
+                <div class="page-header">
+                    <h1 class="page-title">My Pickups</h1>
+                    <p class="page-subtitle">Track your accepted and completed pickups</p>
+                </div>
+                <div class="filter-bar" id="pickup-filters">
+                    <button class="filter-btn active" data-status="active">Active</button>
+                    <button class="filter-btn" data-status="completed">Completed</button>
+                    <button class="filter-btn" data-status="all">All</button>
+                </div>
+                <div id="my-pickups-list">
+                    <div class="empty-state"><h3>Loading...</h3></div>
+                </div>
+            </div>
+
+            <!-- TAB: Leaderboard -->
+            <div class="tab-content" id="tab-leaderboard">
+                <div class="page-header">
+                    <h1 class="page-title">Volunteer Leaderboard</h1>
+                    <p class="page-subtitle">Top volunteers this month</p>
+                </div>
+                <div class="certificate-notice">
+                    <span class="trophy">🏆</span>
+                    <div>
+                        <h4>Earn a Certificate!</h4>
+                        <p>Complete 50 or more deliveries to earn a Hunger Relief Volunteer Certificate of Excellence.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="leaderboard" id="leaderboard-list">
+                        <div class="empty-state"><h3>Loading leaderboard...</h3></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: Profile -->
+            <div class="tab-content" id="tab-profile">
+                <div class="page-header">
+                    <h1 class="page-title">My Profile</h1>
+                    <p class="page-subtitle">Manage your account</p>
+                </div>
+                <div class="card" style="max-width: 600px;">
+                    <div style="display:flex;align-items:center;gap:var(--space-5);margin-bottom:var(--space-6);">
+                        <div class="avatar avatar-xl" id="profile-avatar">?</div>
+                        <div>
+                            <h3 id="profile-display-name">Loading...</h3>
+                            <p class="text-sm text-muted" id="profile-display-email">—</p>
+                            <span class="badge badge-volunteer">Volunteer</span>
+                        </div>
+                    </div>
+                    <form id="profile-form">
+                        <div class="form-group"><label class="form-label" for="profile-name">Full Name</label><input type="text" class="form-input" id="profile-name" name="name" required></div>
+                        <div class="form-group"><label class="form-label" for="profile-email">Email</label><input type="email" class="form-input" id="profile-email" name="email" disabled style="opacity:0.6;cursor:not-allowed;"></div>
+                        <div class="form-group"><label class="form-label" for="profile-phone">Phone</label><input type="tel" class="form-input" id="profile-phone" name="phone"></div>
+                        <div class="form-group"><label class="form-label" for="profile-address">Address</label><textarea class="form-textarea" id="profile-address" name="address" rows="3"></textarea></div>
+                        <button type="submit" class="btn btn-primary" id="save-profile-btn">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+    <script src="js/app.js"></script>
+    <script src="js/volunteer.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join Hunger Relief as a food donor or volunteer and help fight hunger in your community.">
+    <title>Sign Up — Hunger Relief</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="icon" href="img/HRLogo.png" type="image/png">
+</head>
+<body data-theme="dark">
+
+    <div class="auth-page">
+        <!-- Left Panel -->
+        <div class="auth-left">
+            <div class="auth-left-content">
+                <img src="img/HRLogo.png" alt="Hunger Relief" style="width:80px;border-radius:16px;">
+                <h1>Join the Movement</h1>
+                <p>Create an account and start making a difference today. Every meal counts.</p>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <h2>Create Account</h2>
+                <p class="auth-subtitle">Choose your role and fill in your details</p>
+
+                <form id="register-form">
+                    <input type="hidden" name="csrf_token" id="csrf_token">
+                    <input type="hidden" name="role" id="register-role" value="donor">
+
+                    <!-- Role Selection -->
+                    <div class="role-cards">
+                        <div class="role-card selected" data-role="donor">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                            <span class="role-title">I want to Donate</span>
+                            <span class="role-desc">Share surplus food</span>
+                        </div>
+                        <div class="role-card" data-role="volunteer">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <span class="role-title">I want to Volunteer</span>
+                            <span class="role-desc">Help deliver food</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="register-name">Full Name</label>
+                        <input type="text" class="form-input" id="register-name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="register-email">Email Address</label>
+                        <input type="email" class="form-input" id="register-email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="register-phone">Phone Number</label>
+                        <input type="tel" class="form-input" id="register-phone" name="phone" placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="register-password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" class="form-input" id="register-password" name="password" placeholder="Create a password (min 8 chars)" required>
+                            <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <span class="segment"></span>
+                            <span class="segment"></span>
+                            <span class="segment"></span>
+                            <span class="segment"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="register-confirm">Confirm Password</label>
+                        <input type="password" class="form-input" id="register-confirm" name="confirm_password" placeholder="Confirm your password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="register-address">Address</label>
+                        <textarea class="form-textarea" id="register-address" name="address" placeholder="Enter your address" rows="3"></textarea>
+                    </div>
+
+                    <div class="checkbox-wrapper" style="margin-bottom: var(--space-5);">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the Terms of Service and Privacy Policy</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full" id="register-btn">Create Account</button>
+                </form>
+
+                <p class="auth-links">Already have an account? <a href="login.html">Sign In</a></p>
+                <p class="auth-links" style="margin-top:8px;"><a href="index.html">← Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

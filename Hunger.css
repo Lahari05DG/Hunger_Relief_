@@ -1,0 +1,363 @@
+* {
+    text-decoration: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+}
+
+/* HEADER / NAVBAR */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: greenyellow;
+    color: #fff;
+    padding: 10px 80px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo-img {
+    width: 90px;
+    border-radius: 30px;
+}
+
+.navbar {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.navbar a {
+    font-weight: 600;
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.navbar a::after {
+    content: "";
+    width: 0;
+    height: 3px;
+    background: #ffd1a3;
+    bottom: -4px;
+    left: 0;
+    transition: 0.5s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* SECTIONS */
+section {
+    min-height: 80vh;        
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;     
+    border-radius: 20px;
+    padding: 40px;
+}
+
+/* HOME SLIDESHOW */
+.home {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    width: 400vw; 
+    height: 100%;
+    animation: slideImages 12s ease-in-out infinite;
+    z-index: 1;
+    filter: blur(1px);
+}
+
+.slideshow img {
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+}
+
+@keyframes slideImages {
+    0% { transform: translateX(0vw); }
+    20% { transform: translateX(0vw); }
+    25% { transform: translateX(-100vw); }
+    45% { transform: translateX(-100vw); }
+    50% { transform: translateX(-200vw); }
+    70% { transform: translateX(-200vw); }
+    75% { transform: translateX(-300vw); }
+    95% { transform: translateX(-300vw); }
+    100% { transform: translateX(0vw); }
+}
+
+/* TEXT ON SLIDESHOW */
+.text {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    text-align: center;
+    margin-top: 120px;  /* pushes text below navbar */
+    padding: 20px;
+    font-weight: bold;
+}
+
+.text span {
+    color: greenyellow;
+    font-size: 28px;
+    display: block;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+
+}
+
+.text h2 {
+    font-size: 3.2rem;
+    font-weight: bold;
+    color: rgb(253, 34, 34);
+    margin: 10px 0;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7); 
+    font-size: 50px;
+
+}
+
+.text p {
+    font-size: 20px;
+    color: rgb(255, 255, 255);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+
+}
+
+
+
+/* FORM ON HOME PAGE */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    margin: 20px;
+    max-width: 250px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    right: 30px;
+    top: 200px;
+    z-index: 2;
+}
+
+input, textarea, select {
+    border-radius: 10px;
+    padding: 5px;
+    margin: 5px 0;
+    width: 100%;
+    border: none;
+}
+
+.submit-btn {
+    background: #380522;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* DONOR SECTION */
+#donor {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+}
+
+.content2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1100px;
+    width: 100%;
+    gap: 40px;
+    z-index: 2;
+    position: relative;
+    padding: 100px 50px;
+    color: white;
+}
+
+.left2 {
+    width: 50%;
+    font-weight: bold;
+}
+
+.left2 h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+    color: greenyellow;
+    text-shadow: 1px 1px 3px greenyellow;
+
+}
+
+.left2 p {
+    font-size: 22px;
+    line-height: 1.6;
+}
+
+/* Right-side donor form */
+.right.form-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 12px;
+    width: 350px;
+    color: black;
+}
+
+.right.form-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.right.form-box input,
+.right.form-box textarea,
+.right.form-box select,
+.right.form-box button {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.right.form-box input,
+.right.form-box textarea,
+.right.form-box select {
+    background: #f0f0f0;
+}
+
+.right.form-box button {
+    background: #ffcc00;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+}
+
+.right.form-box button:hover {
+    background: #ffaa00;
+}
+
+/* VOLUNTEER SECTION */
+#volunteer {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-image: url('img/HRBack6.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+#volunteer::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    filter: blur(5px);
+    z-index: 1;
+}
+
+.content3 {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1100px;
+    width: 100%;
+    gap: 40px;
+    padding: 100px 50px;
+    color: white;
+}
+
+.left3 {
+    width: 50%;
+    font-weight: bold;
+}
+
+.left3 h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+    color: greenyellow;
+    text-shadow: 1px 1px 3px greenyellow;
+
+}
+
+.left3 p {
+    font-size: 22px;
+    line-height: 1.6;
+    color: rgb(0, 0, 0);
+}
+
+/* Right-side volunteer form */
+.content3 .right.form-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 12px;
+    width: 350px;
+    color: black;
+}
+
+.content3 .right.form-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.content3 .right.form-box input,
+.content3 .right.form-box textarea,
+.content3 .right.form-box button {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.content3 .right.form-box input,
+.content3 .right.form-box textarea {
+    background: #f0f0f0;
+}
+
+.content3 .right.form-box button {
+    background: #ffcc00;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+}
+
+.content3 .right.form-box button:hover {
+    background: #ffaa00;
+}

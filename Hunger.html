@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunger Relief</title>
+    <link rel="stylesheet" href="Hunger.css"/>
+</head>
+<body>
+     <header>              
+            <div class="logo" id="logo">
+                <img src="img/HRLogo.png" class="logo-img" alt="Hunger Relief Logo" width="100" heoght="100">
+            </div>
+            <div class="nav" id="nav">
+            <nav class="navbar">   
+                <a href="#Home">HOME</a>
+                <a href="#">ABOUT US</a>
+                <a href="#">SERVICES</a>
+                <a href="#">REVIEWS</a>
+                <a href="#">CONTACT US</a>
+                <a href="#form-container">SIGN IN</a>
+                <a href="#">SIGN UP</a>   
+            </nav>
+            </div>
+        </header>
+    <section class="home" id="home">
+        <div class="text" id="text">
+            <span>Welcome! </span>
+        <h2> Help & End Hunger With One Click..!</h2>
+        <p>Our mission is to reduce food waste and feed the hungry by connecting food donors with those in need. Join us in making a meaningful difference today!</p>
+        </div>
+        <div class="slideshow">
+  <img src="img/HRBack2.jpg">
+  <img src="img/HRBack1.avif"/>
+  <img src="img/HRBack3.jpg"/>
+  <img src="img/HRBack4.jpg"/>
+</div>
+        <div class="form-container" id="form-container">
+            <form action="connect.php" method="POST">
+                <input type="text" name="name" placeholder="Enter Your Name..." required><br>
+<input type="email" name="email" placeholder="Enter Your Email..." required><br>
+<input type="password" name="password" placeholder="Enter Your Password..." required><br>
+<textarea name="message" placeholder="Any Message...?" rows="4"></textarea><br>
+<button class="submit-btn">Submit</button>
+            </form>
+        </div>
+    </section>
+
+
+  <!-- DONOR SLIDE -->
+<section class="slide2" id="donor" style="background-image: url('img/HRBack5.jpg');">
+  <div class="content2">
+    <div class="left2">
+      <h1>About Hunger Relief</h1>
+      <p>
+        Our project is dedicated to reducing food wastage and helping poor people.  
+        As responsible citizens, donating surplus food or even a little money can make a big difference.  
+        Please contribute to fight hunger and bring smiles to many lives.  
+      </p>
+    </div>
+
+    <div class="right form-box">
+      <h2>Donor Registration</h2>
+      <form action="donate.php" method="POST">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <select name="type" required>
+        <option value="">-- Select Donation Type --</option>
+        <option value="food">Surplus Food</option>
+        <option value="money">Little Money</option>
+    </select>
+    <textarea name="message" placeholder="Any message?"></textarea>
+    <button type="submit">Donate Now</button>
+</form>
+    </div>
+  </div>
+</section>
+
+  <!-- VOLUNTEER SLIDE -->
+  <section class="slide3" id="volunteer" style="background-image: url('img/HRBack6.jpg');">
+    <div class="content3">
+      <div class="left3">
+        <h1>Be a Volunteer</h1>
+        <p>Volunteers are the backbone of Hunger Relief. They collect food from donors, 
+           distribute it to the needy, and spread awareness in society. 
+           <br><br>
+           Volunteers who successfully complete <b>50+ donations</b> will be honored with 
+           a certificate from our NGO as a token of appreciation.
+        </p>
+      </div>
+      <div class="right form-box">
+        <h2>Volunteer Login</h2>
+        <form>
+          <input type="text" placeholder="Full Name" required>
+          <input type="email" placeholder="Email" required>
+          <input type="password" placeholder="Password" required>
+          <button type="submit">Join as Volunteer</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+<script src="Hunger.js"></script>
+</body>
+</html>

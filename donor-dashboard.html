@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard — Hunger Relief</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="icon" href="img/HRLogo.png" type="image/png">
+</head>
+<body data-theme="dark" data-user-name="" data-user-email="" data-user-role="donor">
+
+    <!-- Sidebar Toggle (Mobile) -->
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="dashboard">
+        <!-- ═══ SIDEBAR ═══ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="img/HRLogo.png" alt="Hunger Relief">
+                <h2>Hunger Relief</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <span class="sidebar-section-title">Menu</span>
+                <a href="#" class="sidebar-link sidebar-active" id="link-overview">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Overview
+                </a>
+                <a href="#" class="sidebar-link" id="link-new-donation">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    New Donation
+                </a>
+                <a href="#" class="sidebar-link" id="link-my-donations">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    My Donations
+                </a>
+                <a href="#" class="sidebar-link" id="link-profile">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar avatar-sm" id="sidebar-avatar">?</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name" id="sidebar-user-name">Loading...</div>
+                        <div class="sidebar-user-role" id="sidebar-user-role">Donor</div>
+                    </div>
+                </div>
+                <button class="sidebar-logout" onclick="handleLogout()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- ═══ MAIN CONTENT ═══ -->
+        <main class="main-content">
+
+            <!-- TAB: Overview -->
+            <div class="tab-content active" id="tab-overview">
+                <div class="page-header">
+                    <h1 class="page-title" id="welcome-title">Welcome back!</h1>
+                    <p class="page-subtitle">Here's your donation summary</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="stat-total">0</div>
+                        <div class="stat-label">Total Donations</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon amber">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="stat-pending">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon green">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="stat-delivered">0</div>
+                        <div class="stat-label">Delivered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon purple">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-number" id="stat-impact">0</div>
+                        <div class="stat-label">Impact Score</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-header">
+                        <h3>Recent Donations</h3>
+                        <a href="#" id="view-all-donations" class="btn btn-ghost btn-sm">View All</a>
+                    </div>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Food Type</th>
+                                    <th>Quantity</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-donations-body">
+                                <!-- Skeleton loading -->
+                                <tr><td><div class="skeleton" style="height:16px;width:70%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:50%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:60%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:55%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:40%">&nbsp;</div></td></tr>
+                                <tr><td><div class="skeleton" style="height:16px;width:65%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:45%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:55%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:50%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:35%">&nbsp;</div></td></tr>
+                                <tr><td><div class="skeleton" style="height:16px;width:75%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:55%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:50%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:60%">&nbsp;</div></td><td><div class="skeleton" style="height:16px;width:30%">&nbsp;</div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: New Donation -->
+            <div class="tab-content" id="tab-new-donation">
+                <div class="page-header">
+                    <h1 class="page-title">Submit a Donation</h1>
+                    <p class="page-subtitle">Fill in the details about the food you'd like to donate</p>
+                </div>
+                <div class="card" style="max-width: 700px;">
+                    <form id="donation-form">
+                        <div class="form-group">
+                            <label class="form-label" for="food-type">Food Type</label>
+                            <select class="form-select" id="food-type" name="food_type" required>
+                                <option value="">Select food type</option>
+                                <option value="Cooked Meals">Cooked Meals</option>
+                                <option value="Raw Vegetables">Raw Vegetables</option>
+                                <option value="Fruits">Fruits</option>
+                                <option value="Packaged Food">Packaged Food</option>
+                                <option value="Bakery Items">Bakery Items</option>
+                                <option value="Beverages">Beverages</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="quantity">Quantity</label>
+                            <input type="text" class="form-input" id="quantity" name="quantity" placeholder="e.g., 50 meals, 10 kg" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="description">Description</label>
+                            <textarea class="form-textarea" id="description" name="description" placeholder="Describe the food items, packaging, and any dietary info..." rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="pickup-address">Pickup Address</label>
+                            <textarea class="form-textarea" id="pickup-address" name="pickup_address" placeholder="Full address for food pickup" rows="2" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="pickup-date">Pickup Date</label>
+                                <input type="date" class="form-input" id="pickup-date" name="pickup_date" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="pickup-time">Pickup Time</label>
+                                <input type="time" class="form-input" id="pickup-time" name="pickup_time" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="expiry-date">Expiry Date</label>
+                            <input type="date" class="form-input" id="expiry-date" name="expiry_date">
+                            <span class="form-hint">When does the food expire? Leave blank if not applicable.</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg" id="submit-donation-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            Submit Donation
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB: My Donations -->
+            <div class="tab-content" id="tab-my-donations">
+                <div class="page-header">
+                    <h1 class="page-title">My Donations</h1>
+                    <p class="page-subtitle">Track all your food donations</p>
+                </div>
+                <div class="filter-bar" id="donation-filters">
+                    <button class="filter-btn active" data-status="all">All</button>
+                    <button class="filter-btn" data-status="pending">Pending</button>
+                    <button class="filter-btn" data-status="accepted">Accepted</button>
+                    <button class="filter-btn" data-status="picked_up">Picked Up</button>
+                    <button class="filter-btn" data-status="delivered">Delivered</button>
+                    <button class="filter-btn" data-status="cancelled">Cancelled</button>
+                </div>
+                <div id="my-donations-list">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                        <h3>Loading donations...</h3>
+                        <p>Please wait while we fetch your donation history.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: Profile -->
+            <div class="tab-content" id="tab-profile">
+                <div class="page-header">
+                    <h1 class="page-title">My Profile</h1>
+                    <p class="page-subtitle">Manage your account information</p>
+                </div>
+                <div class="card" style="max-width: 600px;">
+                    <div style="display:flex;align-items:center;gap:var(--space-5);margin-bottom:var(--space-6);">
+                        <div class="avatar avatar-xl" id="profile-avatar">?</div>
+                        <div>
+                            <h3 id="profile-display-name">Loading...</h3>
+                            <p class="text-sm text-muted" id="profile-display-email">—</p>
+                            <span class="badge badge-donor">Donor</span>
+                        </div>
+                    </div>
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label class="form-label" for="profile-name">Full Name</label>
+                            <input type="text" class="form-input" id="profile-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="profile-email">Email</label>
+                            <input type="email" class="form-input" id="profile-email" name="email" disabled style="opacity:0.6;cursor:not-allowed;">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="profile-phone">Phone</label>
+                            <input type="tel" class="form-input" id="profile-phone" name="phone" placeholder="Your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="profile-address">Address</label>
+                            <textarea class="form-textarea" id="profile-address" name="address" rows="3" placeholder="Your address"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="save-profile-btn">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+    <script src="js/app.js"></script>
+    <script src="js/donor.js"></script>
+</body>
+</html>
