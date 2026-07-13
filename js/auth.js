@@ -13,8 +13,10 @@
       .then(r => r.json())
       .then(data => {
         if (data.success && data.data) {
-          const el = document.getElementById('csrf_token');
-          if (el) el.value = data.data.token || '';
+          const token = data.data.csrf_token || data.data.token || '';
+          document.querySelectorAll('#csrf_token, [name="csrf_token"]').forEach(el => {
+            el.value = token;
+          });
         }
       })
       .catch(() => {});
